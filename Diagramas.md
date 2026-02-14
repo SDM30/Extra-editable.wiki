@@ -1,0 +1,1 @@
+Adjuntar enlaces de diagramas para editar
