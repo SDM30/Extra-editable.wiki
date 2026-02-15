@@ -11,9 +11,8 @@ Adjuntar enlaces de diagramas para editar
 
 ## Diagramas de código
 
-### Diagrama entidad-relación
+### [Diagrama entidad relacion](https://lucid.app/lucidchart/f5e5dc28-043a-45e2-b9c5-226a216330f6/edit?viewport_loc=-538%2C-121%2C2768%2C1626%2C0_0&invitationId=inv_198dda46-69d8-4c69-b25a-7238536d251a)
 <img width="1200" height="1000" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
-[Diagrama entidad relacion](https://lucid.app/lucidchart/f5e5dc28-043a-45e2-b9c5-226a216330f6/edit?viewport_loc=-538%2C-121%2C2768%2C1626%2C0_0&invitationId=inv_198dda46-69d8-4c69-b25a-7238536d251a)
 
 
 ### Diagrama de clases
