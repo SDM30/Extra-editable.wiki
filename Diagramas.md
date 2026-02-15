@@ -12,7 +12,7 @@ Adjuntar enlaces de diagramas para editar
 ## Diagramas de código
 
 ### Diagrama entidad-relación
-<img width="1840" height="1710" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
+<img width="1200" height="1000" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
 
 ### Diagrama de clases
 ![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)
