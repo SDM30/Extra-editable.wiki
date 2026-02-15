@@ -1,1 +1,17 @@
 Adjuntar enlaces de diagramas para editar
+# Versión 1
+## Diagrama de contexto
+![diagrama_contexto](https://github.com/user-attachments/assets/f814d186-1acf-4f48-9acf-458ce46d1ed2)
+
+## Diagrama de contenedores
+![diagrama_contenedores](https://github.com/user-attachments/assets/d0c464f4-4674-428d-a748-334ec53c5e70)
+
+## Diagrama de componentes
+![diagramas_arquitectura-DiagramaComponentes_backend](https://github.com/user-attachments/assets/d162b3a0-1818-4111-bfd6-0b9c3be24c20)
+
+## Diagramas de código
+
+### Diagrama entidad-relación
+<img width="1840" height="1710" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
+
+# Versión 2
