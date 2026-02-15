@@ -15,7 +15,7 @@ Adjuntar enlaces de diagramas para editar
 <img width="1200" height="1000" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
 
 
-### Diagrama de clases
+### [Diagrama de clases](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
 [![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
 
 ### Diagrama de Secuencia
