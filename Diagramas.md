@@ -13,9 +13,7 @@ Adjuntar enlaces de diagramas para editar
 
 ### Diagrama entidad-relación
 <img width="1200" height="1000" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
-<a href="https://lucid.app/lucidchart/f5e5dc28-043a-45e2-b9c5-226a216330f6/edit?viewport_loc=-538%2C-121%2C2768%2C1626%2C0_0&invitationId=inv_198dda46-69d8-4c69-b25a-7238536d251a">
-  <img width="1200" height="1000" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
-</a>
+[Editar en Lucidchart](https://lucid.app/lucidchart/f5e5dc28-043a-45e2-b9c5-226a216330f6/edit?viewport_loc=-538%2C-121%2C2768%2C1626%2C0_0&invitationId=inv_198dda46-69d8-4c69-b25a-7238536d251a)
 
 ### Diagrama de clases
 [![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
