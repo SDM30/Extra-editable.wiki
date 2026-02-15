@@ -17,5 +17,8 @@ Adjuntar enlaces de diagramas para editar
 ### Diagrama de clases
 ![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)
 
+### Diagrama de Secuencia
+![Diagrama_Secuencia_v1](https://github.com/user-attachments/assets/05b25b3a-1f19-4094-b21f-01101f618a52)
+
 
 # Versión 2
