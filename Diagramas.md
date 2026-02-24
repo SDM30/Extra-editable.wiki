@@ -2,7 +2,7 @@
 # Versión 1
 ## Diagrama de contexto
 ![diagrama_contexto](https://github.com/user-attachments/assets/f814d186-1acf-4f48-9acf-458ce46d1ed2)
-#Version 2
+# Version 2
 ## Diagrama de contexto
 ![diagramas_arquitectura-diagrama contexto](https://github.com/user-attachments/assets/e84af240-707c-4d83-9a05-c09895844cc2)
 
