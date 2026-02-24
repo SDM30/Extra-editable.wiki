@@ -1,7 +1,10 @@
-Adjuntar enlaces de diagramas para editar
+![alt](url)Adjuntar enlaces de diagramas para editar
 # Versión 1
 ## Diagrama de contexto
 ![diagrama_contexto](https://github.com/user-attachments/assets/f814d186-1acf-4f48-9acf-458ce46d1ed2)
+#Version 2
+## Diagrama de contexto
+![diagramas_arquitectura-diagrama contexto](https://github.com/user-attachments/assets/e84af240-707c-4d83-9a05-c09895844cc2)
 
 ## Diagrama de contenedores
 ![diagrama_contenedores](https://github.com/user-attachments/assets/d0c464f4-4674-428d-a748-334ec53c5e70)
@@ -9,7 +12,7 @@ Adjuntar enlaces de diagramas para editar
 ## Diagrama de componentes
 ![diagramas_arquitectura-DiagramaComponentes_backend](https://github.com/user-attachments/assets/d162b3a0-1818-4111-bfd6-0b9c3be24c20)
 ![diagramas_arquitectura-DiagramaComponentes_UI](https://github.com/user-attachments/assets/89edc815-1170-4940-9f83-735bc4c06d41)
-
+![diagramas_arquitectura-DiagramaComponentes-ServicioEjecucion (1)](https://github.com/user-attachments/assets/b9432212-e0e3-4bab-82cb-e2b6e8f5da4f)
 
 
 ## Diagramas de código
@@ -19,7 +22,9 @@ Adjuntar enlaces de diagramas para editar
 
 
 ### [Diagrama de clases](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
-[![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
+[![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)[text](url)
+***
+
 
 ### Diagrama de Secuencia
 ![Diagrama_Secuencia_v1](https://github.com/user-attachments/assets/05b25b3a-1f19-4094-b21f-01101f618a52)
