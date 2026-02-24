@@ -1,7 +1,8 @@
-![alt](url)Adjuntar enlaces de diagramas para editar
+![alt](url)![alt](url)Adjuntar enlaces de diagramas para editar
 # Versión 1
 ## Diagrama de contexto
 ![diagrama_contexto](https://github.com/user-attachments/assets/f814d186-1acf-4f48-9acf-458ce46d1ed2)
+
 # Version 2
 ## Diagrama de contexto
 ![diagramas_arquitectura-diagrama contexto](https://github.com/user-attachments/assets/e84af240-707c-4d83-9a05-c09895844cc2)
@@ -29,5 +30,15 @@
 ### Diagrama de Secuencia
 ![Diagrama_Secuencia_v1](https://github.com/user-attachments/assets/05b25b3a-1f19-4094-b21f-01101f618a52)
 
-
 # Versión 2
+##Diagramas de secuencia
+###Disponibilidad(https://miro.com/app/board/uXjVG-XahFA=/)
+![diagrama_solicitud_normal](https://github.com/user-attachments/assets/08e8acd1-f552-49c3-b3d3-209a3b733a17)
+![diagrama_backend](https://github.com/user-attachments/assets/d3ffb3a3-975f-47cc-8a73-450f9142dccb)
+![diagrama_bd](https://github.com/user-attachments/assets/0c44618a-701d-4224-bfdc-1ee9f566920f)
+![diagrama_servicio_ejecucion](https://github.com/user-attachments/assets/2363b248-f40e-47a5-9558-f1117be8960d)
+###Seguridad(https://miro.com/app/board/uXjVG8txiR4=/)
+![diagrama_autenticacion](https://github.com/user-attachments/assets/9af61d5a-4e2b-4519-87c0-9a404a43c6df)
+![diagrama_validacion_codigo](https://github.com/user-attachments/assets/f83a9722-8921-4388-a834-997d1d98e4f7)
+![diagrama_ejecucion](https://github.com/user-attachments/assets/22518352-d9e5-44b6-8b78-ba68ce62d889)
+
