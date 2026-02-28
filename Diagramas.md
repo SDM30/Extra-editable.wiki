@@ -14,6 +14,8 @@
 ![diagramas_arquitectura-DiagramaComponentes_backend](https://github.com/user-attachments/assets/d162b3a0-1818-4111-bfd6-0b9c3be24c20)
 ![diagramas_arquitectura-DiagramaComponentes_UI](https://github.com/user-attachments/assets/89edc815-1170-4940-9f83-735bc4c06d41)
 ![diagramas_arquitectura-DiagramaComponentes-ServicioEjecucion (1)](https://github.com/user-attachments/assets/b9432212-e0e3-4bab-82cb-e2b6e8f5da4f)
+![Diagrama de Componente - Modelo IA](https://github.com/user-attachments/assets/4cfabf91-6909-413c-8242-6c125b9d1b1e)
+
 
 
 ## Diagramas de código
