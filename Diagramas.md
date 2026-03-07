@@ -1,5 +1,8 @@
 ![alt](url)![alt](url)Adjuntar enlaces de diagramas para editar
 # Versión 1
+## Diagrama de cajas arquitectura 
+<img width="999" height="386" alt="image" src="https://github.com/user-attachments/assets/2efff812-5e77-4a8d-a155-3a591325a383" />
+
 ## Diagrama de contexto
 ![diagrama_contexto](https://github.com/user-attachments/assets/f814d186-1acf-4f48-9acf-458ce46d1ed2)
 
@@ -43,4 +46,5 @@
 ![diagrama_autenticacion](https://github.com/user-attachments/assets/9af61d5a-4e2b-4519-87c0-9a404a43c6df)
 ![diagrama_validacion_codigo](https://github.com/user-attachments/assets/f83a9722-8921-4388-a834-997d1d98e4f7)
 ![diagrama_ejecucion](https://github.com/user-attachments/assets/22518352-d9e5-44b6-8b78-ba68ce62d889)
+
 
