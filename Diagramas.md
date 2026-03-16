@@ -37,7 +37,7 @@
 
 
 ### [Diagrama de clases](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
-[![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)[text](url)
+[![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
 ***
 
 
