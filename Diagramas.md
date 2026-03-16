@@ -5,6 +5,8 @@
 - [Contexto](url)
 - [Contenedores](url)
 - [Componentes](url)
+- [Despliegue](url)
+
 ## UML
 - [Clases](url)
 - [Secuencia](url)
