@@ -18,9 +18,10 @@
 ## Diagrama de contenedores
 ![diagrama_contenedores](https://github.com/user-attachments/assets/d0c464f4-4674-428d-a748-334ec53c5e70)
 
-# Version 2
+# Version 3
 ## Diagrama de contenedores
-<img width="1881" height="1072" alt="contenedores2 drawio" src="https://github.com/user-attachments/assets/4ada30a1-242d-46f6-8a2b-483c8c866721" />
+<img width="1881" height="1072" alt="contenedores2 drawio" src="https://github.com/user-attachments/assets/69d271c5-e017-4bb7-9737-356ecd642eec" />
+
 
 
 ## Diagrama de componentes
