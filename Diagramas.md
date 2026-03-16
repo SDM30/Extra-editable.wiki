@@ -1,4 +1,4 @@
-![alt](url)![alt](url)Adjuntar enlaces de diagramas para editar
+**Adjuntar enlaces de diagramas en progreso**
 
 # Diagramas
 ## C4
