@@ -1,4 +1,5 @@
 ![alt](url)![alt](url)Adjuntar enlaces de diagramas para editar
+
 # Diagramas
 ## C4
 - [Contexto](url)
@@ -9,6 +10,7 @@
 - [Secuencia](url)
 ## BD
 - [Entidad-Relación](url)
+
 # Versión 1
 ## Diagrama de cajas arquitectura 
 <img width="999" height="386" alt="image" src="https://github.com/user-attachments/assets/2efff812-5e77-4a8d-a155-3a591325a383" />
