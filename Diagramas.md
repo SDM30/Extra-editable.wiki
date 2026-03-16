@@ -18,7 +18,6 @@
 <img width="891" height="696" alt="contexto3 drawio" src="https://github.com/user-attachments/assets/1b56c072-c874-443a-afe7-7d27862f946f" />
 
 
-# Version 3
 ## Diagrama de contenedores
 <img width="1881" height="1072" alt="contenedores2 drawio" src="https://github.com/user-attachments/assets/69d271c5-e017-4bb7-9737-356ecd642eec" />
 
