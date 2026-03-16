@@ -19,8 +19,7 @@
 
 
 ## Diagrama de contenedores
-<img width="1881" height="1072" alt="contenedores2 drawio" src="https://github.com/user-attachments/assets/69d271c5-e017-4bb7-9737-356ecd642eec" />
-
+<img width="1222" height="1042" alt="contenedores3fix drawio" src="https://github.com/user-attachments/assets/2bd82ae8-b5d2-42d4-b66f-aa4d4cfde0ff" />
 
 
 ## Diagrama de componentes
