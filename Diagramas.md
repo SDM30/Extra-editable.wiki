@@ -10,13 +10,13 @@
 ## Diagrama de contexto
 ![diagramas_arquitectura-diagrama contexto](https://github.com/user-attachments/assets/e84af240-707c-4d83-9a05-c09895844cc2)
 
+## Diagrama de contenedores
+![diagrama_contenedores](https://github.com/user-attachments/assets/d0c464f4-4674-428d-a748-334ec53c5e70)
+
 # Version 3
 ## Diagrama de contexto
 <img width="891" height="696" alt="contexto3 drawio" src="https://github.com/user-attachments/assets/1b56c072-c874-443a-afe7-7d27862f946f" />
 
-
-## Diagrama de contenedores
-![diagrama_contenedores](https://github.com/user-attachments/assets/d0c464f4-4674-428d-a748-334ec53c5e70)
 
 # Version 3
 ## Diagrama de contenedores
