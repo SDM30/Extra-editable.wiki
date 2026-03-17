@@ -20,12 +20,38 @@
 ## Diagrama de contexto
 ![diagrama_contexto](https://github.com/user-attachments/assets/f814d186-1acf-4f48-9acf-458ce46d1ed2)
 
+## Diagramas de código
+
+### [Diagrama entidad relacion](https://lucid.app/lucidchart/f5e5dc28-043a-45e2-b9c5-226a216330f6/edit?viewport_loc=-538%2C-121%2C2768%2C1626%2C0_0&invitationId=inv_198dda46-69d8-4c69-b25a-7238536d251a)
+<img width="1200" height="1000" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
+
+
+### [Diagrama de clases](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
+[![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
+***
+
+
 # Version 2
 ## Diagrama de contexto
 ![diagramas_arquitectura-diagrama contexto](https://github.com/user-attachments/assets/e84af240-707c-4d83-9a05-c09895844cc2)
 
 ## Diagrama de contenedores
 ![diagrama_contenedores](https://github.com/user-attachments/assets/d0c464f4-4674-428d-a748-334ec53c5e70)
+
+## Diagramas de secuencia
+### [Disponibilidad](https://miro.com/app/board/uXjVG-XahFA=/)
+![diagrama_solicitud_normal](https://github.com/user-attachments/assets/08e8acd1-f552-49c3-b3d3-209a3b733a17)
+![diagrama_backend](https://github.com/user-attachments/assets/d3ffb3a3-975f-47cc-8a73-450f9142dccb)
+![diagrama_bd](https://github.com/user-attachments/assets/0c44618a-701d-4224-bfdc-1ee9f566920f)
+![diagrama_servicio_ejecucion](https://github.com/user-attachments/assets/2363b248-f40e-47a5-9558-f1117be8960d)
+
+### [Seguridad](https://miro.com/app/board/uXjVG8txiR4=/)
+![diagrama_autenticacion](https://github.com/user-attachments/assets/9af61d5a-4e2b-4519-87c0-9a404a43c6df)
+![diagrama_validacion_codigo](https://github.com/user-attachments/assets/f83a9722-8921-4388-a834-997d1d98e4f7)
+![diagrama_ejecucion](https://github.com/user-attachments/assets/22518352-d9e5-44b6-8b78-ba68ce62d889)
+
+### [Diagrama entidad relacion](https://lucid.app/lucidchart/3142455a-baeb-4e19-8f16-883c5dc1054c/edit?viewport_loc=-157%2C-729%2C4091%2C2404%2C0_0&invitationId=inv_08f87311-4546-4ead-a262-8262eca77905)
+<img width="1200" height="1000" alt="DiagramaEntidadRelacion" src= "" />
 
 # Version 3
 ## Diagrama de contexto
@@ -44,30 +70,7 @@
 
 
 
-## Diagramas de código
-
-### [Diagrama entidad relacion](https://lucid.app/lucidchart/f5e5dc28-043a-45e2-b9c5-226a216330f6/edit?viewport_loc=-538%2C-121%2C2768%2C1626%2C0_0&invitationId=inv_198dda46-69d8-4c69-b25a-7238536d251a)
-<img width="1200" height="1000" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
-
-
-### [Diagrama de clases](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
-[![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
-***
-
-
 ### Diagrama de Secuencia
 ![Diagrama_Secuencia_v1](https://github.com/user-attachments/assets/05b25b3a-1f19-4094-b21f-01101f618a52)
-
-# Versión 2
-## Diagramas de secuencia
-### [Disponibilidad](https://miro.com/app/board/uXjVG-XahFA=/)
-![diagrama_solicitud_normal](https://github.com/user-attachments/assets/08e8acd1-f552-49c3-b3d3-209a3b733a17)
-![diagrama_backend](https://github.com/user-attachments/assets/d3ffb3a3-975f-47cc-8a73-450f9142dccb)
-![diagrama_bd](https://github.com/user-attachments/assets/0c44618a-701d-4224-bfdc-1ee9f566920f)
-![diagrama_servicio_ejecucion](https://github.com/user-attachments/assets/2363b248-f40e-47a5-9558-f1117be8960d)
-### [Seguridad](https://miro.com/app/board/uXjVG8txiR4=/)
-![diagrama_autenticacion](https://github.com/user-attachments/assets/9af61d5a-4e2b-4519-87c0-9a404a43c6df)
-![diagrama_validacion_codigo](https://github.com/user-attachments/assets/f83a9722-8921-4388-a834-997d1d98e4f7)
-![diagrama_ejecucion](https://github.com/user-attachments/assets/22518352-d9e5-44b6-8b78-ba68ce62d889)
 
 
