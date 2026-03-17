@@ -51,7 +51,7 @@
 ![diagrama_ejecucion](https://github.com/user-attachments/assets/22518352-d9e5-44b6-8b78-ba68ce62d889)
 
 ### [Diagrama entidad relacion](https://lucid.app/lucidchart/3142455a-baeb-4e19-8f16-883c5dc1054c/edit?viewport_loc=-157%2C-729%2C4091%2C2404%2C0_0&invitationId=inv_08f87311-4546-4ead-a262-8262eca77905)
-<img width="1200" height="1000" alt="DiagramaEntidadRelacion" src= "" />
+<img width="1200" height="1000" alt="DiagramaEntidadRelacion" src= "https://github.com/user-attachments/assets/73f3e541-c647-401b-bb37-8539f59f87e6" />
 
 # Version 3
 ## Diagrama de contexto
@@ -67,7 +67,6 @@
 ![diagramas_arquitectura-DiagramaComponentes_UI](https://github.com/user-attachments/assets/89edc815-1170-4940-9f83-735bc4c06d41)
 ![diagramas_arquitectura-DiagramaComponentes-ServicioEjecucion (1)](https://github.com/user-attachments/assets/b9432212-e0e3-4bab-82cb-e2b6e8f5da4f)
 ![Diagrama de Componente - Modelo IA](https://github.com/user-attachments/assets/4cfabf91-6909-413c-8242-6c125b9d1b1e)
-
 
 
 ### Diagrama de Secuencia
