@@ -9,6 +9,7 @@
 
 ## UML
 - [Clases](url)
+
 - [Secuencia](url)
 ## BD
 - [Entidad-Relación](url)
@@ -51,7 +52,7 @@
 ![diagrama_ejecucion](https://github.com/user-attachments/assets/22518352-d9e5-44b6-8b78-ba68ce62d889)
 
 ### [Diagrama entidad relacion](https://lucid.app/lucidchart/3142455a-baeb-4e19-8f16-883c5dc1054c/edit?viewport_loc=-157%2C-729%2C4091%2C2404%2C0_0&invitationId=inv_08f87311-4546-4ead-a262-8262eca77905)
-<img width="1200" height="1000" alt="DiagramaEntidadRelacion" src= "https://github.com/user-attachments/assets/73f3e541-c647-401b-bb37-8539f59f87e6" />
+<img width="1119" height="557" alt="DiagramaEntidadRelacion" src= "https://github.com/user-attachments/assets/73f3e541-c647-401b-bb37-8539f59f87e6" />
 
 # Version 3
 ## Diagrama de contexto
