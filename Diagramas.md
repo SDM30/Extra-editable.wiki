@@ -28,6 +28,7 @@
 <img width="1200" height="1000" alt="DiagramaEntidadRelacion" src="https://github.com/user-attachments/assets/ff2fb80e-8949-48bb-a9aa-4d4c9188414f" />
 
 
+
 ### [Diagrama de clases](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
 [![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
 ***
@@ -53,7 +54,7 @@
 ![diagrama_ejecucion](https://github.com/user-attachments/assets/22518352-d9e5-44b6-8b78-ba68ce62d889)
 
 ### [Diagrama entidad relacion](https://lucid.app/lucidchart/3142455a-baeb-4e19-8f16-883c5dc1054c/edit?viewport_loc=-157%2C-729%2C4091%2C2404%2C0_0&invitationId=inv_08f87311-4546-4ead-a262-8262eca77905)
-<img width="1119" height="557" alt="DiagramaEntidadRelacion" src= "https://github.com/user-attachments/assets/73f3e541-c647-401b-bb37-8539f59f87e6" />
+<img width="1481" height="768" alt="Captura de pantalla 2026-03-16 a las 10 42 31 p m" src="https://github.com/user-attachments/assets/5bc68eb2-f077-447d-9e9c-12cfa4cd174c" />
 
 ### [Diagrama de clases](https://app.diagrams.net/#G1RedKUmnDcG8aYc5n7ActVam22igVsORi#%7B%22pageId%22%3A%22cXQtqRD-ABd3IJ2UiXjS%22%7D)
 <img width="1300" height="700" alt="Diagrama de clase extraeditable-Page-2 drawio" src="https://github.com/user-attachments/assets/e90ca55d-85a0-4a10-868a-11d41fdbf838" />
