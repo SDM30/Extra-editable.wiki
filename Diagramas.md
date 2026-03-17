@@ -55,6 +55,11 @@
 ### [Diagrama entidad relacion](https://lucid.app/lucidchart/3142455a-baeb-4e19-8f16-883c5dc1054c/edit?viewport_loc=-157%2C-729%2C4091%2C2404%2C0_0&invitationId=inv_08f87311-4546-4ead-a262-8262eca77905)
 <img width="1119" height="557" alt="DiagramaEntidadRelacion" src= "https://github.com/user-attachments/assets/73f3e541-c647-401b-bb37-8539f59f87e6" />
 
+### [Diagrama de clases](https://app.diagrams.net/#G1RedKUmnDcG8aYc5n7ActVam22igVsORi#%7B%22pageId%22%3A%22cXQtqRD-ABd3IJ2UiXjS%22%7D)
+<img width="2386" height="2423" alt="Diagrama de clase extraeditable-Page-2 drawio" src="https://github.com/user-attachments/assets/e90ca55d-85a0-4a10-868a-11d41fdbf838" />
+
+
+
 # Version 3
 ## Diagrama de contexto
 <img width="891" height="696" alt="contexto3 drawio" src="https://github.com/user-attachments/assets/1b56c072-c874-443a-afe7-7d27862f946f" />
