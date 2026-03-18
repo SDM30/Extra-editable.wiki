@@ -80,4 +80,14 @@
 ### Diagrama de Secuencia
 ![Diagrama_Secuencia_v1](https://github.com/user-attachments/assets/05b25b3a-1f19-4094-b21f-01101f618a52)
 
+# Version 4
+## Diagrama de contexto
+<img width="891" height="651" alt="diagramas_arquitectura_nuevo-diagrama contexto V4 drawio" src="https://github.com/user-attachments/assets/298e38fa-4d3d-4e85-a0b1-3f8b35fcd373" />
+
+## Diagrama de contenedores
+
+<img width="1641" height="1712" alt="diagramas_arquitectura_nuevo-diagrama_contenedores V4 drawio" src="https://github.com/user-attachments/assets/e2d39350-c97e-42e7-a0c5-6502620f33a4" />
+
+
+
 
