@@ -31,6 +31,9 @@
 
 ### [Diagrama de clases](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
 [![diagrama_clases](https://github.com/user-attachments/assets/ca9528bc-2c71-432b-ab25-ff3a05d549b6)](https://online.visual-paradigm.com/share.jsp?id=333038383431312d31#diagram:workspace=unbosjff&proj=0&id=1)
+
+### Diagrama de Secuencia versión 1
+![Diagrama_Secuencia_v1](https://github.com/user-attachments/assets/05b25b3a-1f19-4094-b21f-01101f618a52)
 ***
 
 
@@ -52,6 +55,9 @@
 ![diagrama_autenticacion](https://github.com/user-attachments/assets/9af61d5a-4e2b-4519-87c0-9a404a43c6df)
 ![diagrama_validacion_codigo](https://github.com/user-attachments/assets/f83a9722-8921-4388-a834-997d1d98e4f7)
 ![diagrama_ejecucion](https://github.com/user-attachments/assets/22518352-d9e5-44b6-8b78-ba68ce62d889)
+
+### [Desempeño](https://miro.com/app/board/uXjVG39zTEQ=/)
+![Diagramas secuencia desempeño](https://github.com/user-attachments/assets/db66deba-0867-4bfb-8856-e41461fcfa19)
 
 ### [Diagrama entidad relacion](https://lucid.app/lucidchart/3142455a-baeb-4e19-8f16-883c5dc1054c/edit?viewport_loc=-157%2C-729%2C4091%2C2404%2C0_0&invitationId=inv_08f87311-4546-4ead-a262-8262eca77905)
 <img width="1481" height="600" alt="Captura de pantalla 2026-03-16 a las 10 42 31 p m" src="https://github.com/user-attachments/assets/5bc68eb2-f077-447d-9e9c-12cfa4cd174c" />
@@ -77,7 +83,7 @@
 ![Diagrama de Componente - Modelo IA](https://github.com/user-attachments/assets/4cfabf91-6909-413c-8242-6c125b9d1b1e)
 
 
-### Diagrama de Secuencia
+### Diagrama de Secuencia versión 1
 ![Diagrama_Secuencia_v1](https://github.com/user-attachments/assets/05b25b3a-1f19-4094-b21f-01101f618a52)
 
 # Version 4
