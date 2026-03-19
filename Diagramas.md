@@ -82,10 +82,6 @@
 ![diagramas_arquitectura-DiagramaComponentes-ServicioEjecucion (1)](https://github.com/user-attachments/assets/b9432212-e0e3-4bab-82cb-e2b6e8f5da4f)
 ![Diagrama de Componente - Modelo IA](https://github.com/user-attachments/assets/4cfabf91-6909-413c-8242-6c125b9d1b1e)
 
-
-### Diagrama de Secuencia versión 1
-![Diagrama_Secuencia_v1](https://github.com/user-attachments/assets/05b25b3a-1f19-4094-b21f-01101f618a52)
-
 # Version 4
 ## Diagrama de contexto
 <img width="891" height="651" alt="diagramas_arquitectura_nuevo-diagrama contexto V4 drawio" src="https://github.com/user-attachments/assets/298e38fa-4d3d-4e85-a0b1-3f8b35fcd373" />
