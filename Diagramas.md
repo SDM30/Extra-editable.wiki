@@ -85,6 +85,10 @@
 ![diagramas_arquitectura-DiagramaComponentes-ServicioEjecucion (1)](https://github.com/user-attachments/assets/b9432212-e0e3-4bab-82cb-e2b6e8f5da4f)
 ![Diagrama de Componente - Modelo IA](https://github.com/user-attachments/assets/4cfabf91-6909-413c-8242-6c125b9d1b1e)
 
+### [Diagrama de clases](https://app.diagrams.net/#G1RedKUmnDcG8aYc5n7ActVam22igVsORi#%7B%22pageId%22%3A%22cXQtqRD-ABd3IJ2UiXjS%22%7D)
+<img width="2072" height="690" alt="Diagrama de clase extraeditable-Diagrama de Clases - Extraditables drawio" src="https://github.com/user-attachments/assets/1de1b3dd-0006-4df4-833a-2415407115d7" />
+
+
 # Version 4
 ## Diagrama de contexto
 <img width="891" height="651" alt="diagramas_arquitectura_nuevo-diagrama contexto V4 drawio" src="https://github.com/user-attachments/assets/298e38fa-4d3d-4e85-a0b1-3f8b35fcd373" />
