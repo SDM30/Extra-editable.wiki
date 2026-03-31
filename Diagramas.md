@@ -66,7 +66,7 @@
 <img width="1300" height="700" alt="Diagrama de clase extraeditable-Page-2 drawio" src="https://github.com/user-attachments/assets/e90ca55d-85a0-4a10-868a-11d41fdbf838" />
 
 ### [Diagrama de despliegue](https://app.diagrams.net/#G1tsvRGGrv4oRpqvx37dhpEbY2lzTD7bOW#%7B%22pageId%22%3A%22Z8HUljWlE6lyYJTBVqfL%22%7D)
-<img width="2221" height="1402" alt="Despliegue-Page-1 drawio" src="https://github.com/user-attachments/assets/66797f72-a7ad-4f84-9ed6-7e7418dede16" />
+<img width="2221" height="1000" alt="Despliegue-Page-1 drawio" src="https://github.com/user-attachments/assets/66797f72-a7ad-4f84-9ed6-7e7418dede16" />
 
 
 
