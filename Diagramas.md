@@ -78,15 +78,17 @@
 ## Diagrama de contenedores
 <img width="1222" height="1042" alt="contenedores3fix drawio" src="https://github.com/user-attachments/assets/2bd82ae8-b5d2-42d4-b66f-aa4d4cfde0ff" />
 
-
 ## Diagrama de componentes
 ![diagramas_arquitectura-DiagramaComponentes_backend](https://github.com/user-attachments/assets/d162b3a0-1818-4111-bfd6-0b9c3be24c20)
 ![diagramas_arquitectura-DiagramaComponentes_UI](https://github.com/user-attachments/assets/89edc815-1170-4940-9f83-735bc4c06d41)
 ![diagramas_arquitectura-DiagramaComponentes-ServicioEjecucion (1)](https://github.com/user-attachments/assets/b9432212-e0e3-4bab-82cb-e2b6e8f5da4f)
 ![Diagrama de Componente - Modelo IA](https://github.com/user-attachments/assets/4cfabf91-6909-413c-8242-6c125b9d1b1e)
 
-### [Diagrama de clases](https://app.diagrams.net/#G1RedKUmnDcG8aYc5n7ActVam22igVsORi#%7B%22pageId%22%3A%22cXQtqRD-ABd3IJ2UiXjS%22%7D)
+## [Diagrama de clases](https://app.diagrams.net/#G1RedKUmnDcG8aYc5n7ActVam22igVsORi#%7B%22pageId%22%3A%22cXQtqRD-ABd3IJ2UiXjS%22%7D)
 <img width="2072" height="690" alt="Diagrama de clase extraeditable-Diagrama de Clases - Extraditables drawio" src="https://github.com/user-attachments/assets/1de1b3dd-0006-4df4-833a-2415407115d7" />
+
+## [Diagrama Entidad Relación](https://lucid.app/lucidchart/db82c417-5c1c-4ac5-aa73-482c7209df3b/edit?beaconFlowId=2CD0BC8A651FCAEF&invitationId=inv_07af5fc4-21f5-431e-8559-8b1f229cd07e&page=0_0#)
+<img width="2190" height="690" alt="Diagrama entidad relación V3" src="https://github.com/user-attachments/assets/435b407b-4394-4103-b68c-eb3350b47e92" />
 
 
 # Version 4
