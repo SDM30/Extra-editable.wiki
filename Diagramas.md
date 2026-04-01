@@ -85,10 +85,10 @@
 ![Diagrama de Componente - Modelo IA](https://github.com/user-attachments/assets/4cfabf91-6909-413c-8242-6c125b9d1b1e)
 
 ## [Diagrama de clases](https://app.diagrams.net/#G1RedKUmnDcG8aYc5n7ActVam22igVsORi#%7B%22pageId%22%3A%22cXQtqRD-ABd3IJ2UiXjS%22%7D)
-<img width="2072" height="690" alt="Diagrama de clase extraeditable-Diagrama de Clases - Extraditables drawio" src="https://github.com/user-attachments/assets/1de1b3dd-0006-4df4-833a-2415407115d7" />
+<img width="2071" height="690" alt="Diagrama de clase extraeditable-Diagrama de Clases - Extraditables drawio" src="https://github.com/user-attachments/assets/a20620a0-d2bf-4642-9528-42ba0c518837" />
 
 ## [Diagrama Entidad Relación](https://lucid.app/lucidchart/db82c417-5c1c-4ac5-aa73-482c7209df3b/edit?beaconFlowId=2CD0BC8A651FCAEF&invitationId=inv_07af5fc4-21f5-431e-8559-8b1f229cd07e&page=0_0#)
-<img width="2190" height="690" alt="Diagrama entidad relación V3" src="https://github.com/user-attachments/assets/435b407b-4394-4103-b68c-eb3350b47e92" />
+<img width="2190" height="690" alt="Diagrama entidad relación V3" src="https://github.com/user-attachments/assets/7ea99530-e3ed-41c9-8e29-c0414aed7986" />
 
 
 # Version 4
