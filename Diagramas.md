@@ -91,7 +91,7 @@
 <img width="2071" height="690" alt="Diagrama de clase extraeditable-Diagrama de Clases - Extraditables drawio" src="https://github.com/user-attachments/assets/a20620a0-d2bf-4642-9528-42ba0c518837" />
 
 ## [Diagrama Entidad Relación](https://lucid.app/lucidchart/db82c417-5c1c-4ac5-aa73-482c7209df3b/edit?beaconFlowId=2CD0BC8A651FCAEF&invitationId=inv_07af5fc4-21f5-431e-8559-8b1f229cd07e&page=0_0#)
-<img width="2190" height="690" alt="Diagrama entidad relación V3" src="https://github.com/user-attachments/assets/7ea99530-e3ed-41c9-8e29-c0414aed7986" />
+<img width="2190" height="690" alt="Diagrama entidad relación V3" src="https://github.com/user-attachments/assets/dffc89af-c96a-45b3-b037-8c46a5f7b391" />
 
 
 
