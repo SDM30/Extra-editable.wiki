@@ -105,6 +105,11 @@ Descargar para mejor visualización
 ## Diagrama de componentes
 ### Backend
 <img width="2961" height="1822" alt="DComp_backV4 drawio" src="https://github.com/user-attachments/assets/a29b2483-6e64-46a8-9653-ed26fb519d71" />
+### Servicio de ejecución de código
+
+### Servicio de lenguaje
+
+### Servicio de ejecución simultánea
 
 
 # Version 5
@@ -113,11 +118,7 @@ Descargar para mejor visualización
 
 ## Diagramas de componentes
 ### Backend
-<img width="2481" height="1822" alt="DComp_backV5 drawio" src="https://github.com/user-attachments/assets/44feff44-9d7e-4b44-97c3-3097b5c43ccf" />
-
-### Servicio de ejecución de código
-### Servicio de lenguaje
-### Servicio de ejecución simultánea
+<img width="2481" height="1822" alt="modelos_c4_extradita-DComp_back drawio" src="https://github.com/user-attachments/assets/82339d8e-ba86-46fd-a48a-80ecccebb6d3" />
 
 ## Diagramas de despliegue
 ### Desarrollo
