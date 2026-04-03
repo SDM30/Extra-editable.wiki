@@ -102,6 +102,10 @@
 ## Diagrama de contenedores
 Descargar para mejor visualización
 <img width="1641" height="1712" alt="diagramas_arquitectura_nuevo-diagrama_contenedores V4 drawio" src="https://github.com/user-attachments/assets/e2d39350-c97e-42e7-a0c5-6502620f33a4" />
+## Diagrama de componentes
+### Backend
+<img width="2961" height="1822" alt="DComp_backV4 drawio" src="https://github.com/user-attachments/assets/a29b2483-6e64-46a8-9653-ed26fb519d71" />
+
 
 # Version 5
 ## Diagrama de contenedores
