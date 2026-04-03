@@ -114,11 +114,13 @@ Descargar para mejor visualización
 
 # Version 5
 ## Diagrama de contenedores
-<img width="1351" height="1042" alt="DContenedores" src="https://github.com/user-attachments/assets/73f4a8df-0a5e-44ea-a394-bf80d781af39" />
+<img width="1351" height="1042" alt="FINALmodelos_c4_extradita-DContenedores drawio" src="https://github.com/user-attachments/assets/9277e23c-6832-40a6-b9a4-b725e3d58841" />
+
 
 ## Diagramas de componentes
 ### Backend
-<img width="2481" height="1822" alt="modelos_c4_extradita-DComp_back drawio" src="https://github.com/user-attachments/assets/82339d8e-ba86-46fd-a48a-80ecccebb6d3" />
+<img width="2601" height="1822" alt="FINALmodelos_c4_extradita-DComp_back drawio" src="https://github.com/user-attachments/assets/29504fec-d81a-4fc6-a83c-e4e08f21248b" />
+
 
 ## Diagramas de despliegue
 ### Desarrollo
