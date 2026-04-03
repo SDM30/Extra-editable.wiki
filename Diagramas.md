@@ -1,4 +1,4 @@
-
+**Para visualizar claramente los diagramas es necesario descargarlos**
 # Enlaces a archivos externos
 **Adjuntar enlaces de diagramas en progreso**
 ## C4
