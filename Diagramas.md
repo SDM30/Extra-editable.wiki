@@ -105,20 +105,24 @@ Descargar para mejor visualización
 ## Diagrama de componentes
 ### Backend
 <img width="2961" height="1822" alt="DComp_backV4 drawio" src="https://github.com/user-attachments/assets/a29b2483-6e64-46a8-9653-ed26fb519d71" />
-### Servicio de ejecución de código
-
-### Servicio de lenguaje
-
-### Servicio de ejecución simultánea
 
 
 # Version 5
 ## Diagrama de contenedores
-<img width="1851" height="1242" alt="DContenedores" src="https://github.com/user-attachments/assets/97e73a82-f44c-4953-bb7d-b6646773258c" />
+<img width="1851" height="1242" alt="modelos_c4_extradita-DContenedores drawio" src="https://github.com/user-attachments/assets/6de23e1b-9b80-427f-b720-4683a7db921b" />
+
 
 ## Diagramas de componentes
 ### Backend
-<img width="2901" height="2072" alt="DComp_backAPI" src="https://github.com/user-attachments/assets/4b47a230-20f5-49c3-b1d4-dc73985b10b3" />
+<img width="2902" height="2082" alt="modelos_c4_extradita-DComp_back drawio" src="https://github.com/user-attachments/assets/565913ac-0fe5-4936-bc75-657932953627" />
+
+
+### Servicio de ejecución de código
+<img width="2058" height="1482" alt="modelos_c4_extradita-DComponent-EEC drawio" src="https://github.com/user-attachments/assets/2324bb00-7207-40b1-86b0-6efcfe4b604f" />
+
+### Servicio de lenguaje
+
+### Servicio de ejecución simultánea
 
 ## Diagramas de despliegue
 ### Desarrollo
