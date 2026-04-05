@@ -124,14 +124,31 @@ Descargar para mejor visualización
 ### Servicio de ejecución de código
 <img width="2057" height="1482" alt="modelos_c4_extradita-DComponent-EEC drawio" src="https://github.com/user-attachments/assets/3eff316c-0371-4e58-a2ff-adeb681b2222" />
 
+# Versión 6
+## Diagrama de contenedores
+<img width="1921" height="1242" alt="DContenedores drawio" src="https://github.com/user-attachments/assets/2fd23dfd-c5a4-41e3-9da0-ba7339c81a3e" />
+
+
+## Diagramas de componentes
+### API Gateway
+img
 
 ### Servicio de lenguaje
+<img width="3171" height="1032" alt="DComp_LSP drawio" src="https://github.com/user-attachments/assets/0f91d9d4-f89d-4c4b-8211-0ead23b4ec9f" />
+
+
 
 ### Servicio de ejecución simultánea
+img
 
 ## Diagramas de despliegue
 ### Desarrollo
+img
+
 ### Staging
+img
+
 ### Producción
+img
 
 
