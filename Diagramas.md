@@ -109,16 +109,21 @@ Descargar para mejor visualización
 
 # Version 5
 ## Diagrama de contenedores
-<img width="1851" height="1242" alt="modelos_c4_extradita-DContenedores drawio" src="https://github.com/user-attachments/assets/6de23e1b-9b80-427f-b720-4683a7db921b" />
-
+<img width="1851" height="1242" alt="modelos_c4_extradita-DContenedores drawio" src="https://github.com/user-attachments/assets/84b28a51-4cba-46a6-9ca7-2166ead7541b" />
 
 ## Diagramas de componentes
+### API Gateway
+<img width="1891" height="1312" alt="modelos_c4_extradita-DComp_APIGateway drawio" src="https://github.com/user-attachments/assets/87649a7d-789b-4667-9ea0-45234308b6fa" />
+
+
 ### Backend
-<img width="2902" height="2082" alt="modelos_c4_extradita-DComp_back drawio" src="https://github.com/user-attachments/assets/565913ac-0fe5-4936-bc75-657932953627" />
+<img width="2901" height="2082" alt="modelos_c4_extradita-DComp_back drawio" src="https://github.com/user-attachments/assets/180b85f0-479b-44b3-9fa6-e315f73d91e2" />
+
 
 
 ### Servicio de ejecución de código
-<img width="2058" height="1482" alt="modelos_c4_extradita-DComponent-EEC drawio" src="https://github.com/user-attachments/assets/2324bb00-7207-40b1-86b0-6efcfe4b604f" />
+<img width="2057" height="1482" alt="modelos_c4_extradita-DComponent-EEC drawio" src="https://github.com/user-attachments/assets/3eff316c-0371-4e58-a2ff-adeb681b2222" />
+
 
 ### Servicio de lenguaje
 
