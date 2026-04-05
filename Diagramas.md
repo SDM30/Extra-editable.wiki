@@ -131,14 +131,20 @@ Descargar para mejor visualización
 
 ## Diagramas de componentes
 ### API Gateway
-img
+<img width="2111" height="1312" alt="modelos_c4_extradita-DComp_APIGateway drawio" src="https://github.com/user-attachments/assets/91d251fe-531f-4051-804c-23a9f34f74ec" />
+
+### Backend
+<img width="2901" height="2082" alt="modelos_c4_extradita-DComp_back drawio" src="https://github.com/user-attachments/assets/5fcd4f88-4db2-4c14-83cf-8ee6b075213a" />
+
 
 ### Servicio de lenguaje
 <img width="3171" height="1032" alt="DComp_LSP drawio" src="https://github.com/user-attachments/assets/0f91d9d4-f89d-4c4b-8211-0ead23b4ec9f" />
 
+### Servicio de ejecución
+<img width="2058" height="1482" alt="modelos_c4_extradita-DComponent-EEC drawio" src="https://github.com/user-attachments/assets/181aaf10-95f3-4fd2-b2b4-6873bb7dc85a" />
 
 
-### Servicio de ejecución simultánea
+### Servicio de edición simultánea
 img
 
 ## Diagramas de despliegue
