@@ -143,6 +143,10 @@ Descargar para mejor visualización
 ### Servicio de ejecución
 <img width="2058" height="1482" alt="modelos_c4_extradita-DComponent-EEC drawio" src="https://github.com/user-attachments/assets/181aaf10-95f3-4fd2-b2b4-6873bb7dc85a" />
 
+### UI
+<img width="2202" height="1691" alt="modelos_c4_extradita-DComp_UI drawio" src="https://github.com/user-attachments/assets/4bca10f9-a061-467d-9107-d60a2a91522a" />
+
+
 
 ### Servicio de edición simultánea
 img
