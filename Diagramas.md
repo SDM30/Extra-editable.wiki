@@ -119,6 +119,8 @@ Descargar para mejor visualización
 ### Backend
 <img width="2901" height="2082" alt="modelos_c4_extradita-DComp_back drawio" src="https://github.com/user-attachments/assets/180b85f0-479b-44b3-9fa6-e315f73d91e2" />
 
+### UI
+<img width="2202" height="1691" alt="modelos_c4_extradita-DComp_UI drawio" src="https://github.com/user-attachments/assets/4bca10f9-a061-467d-9107-d60a2a91522a" />
 
 
 ### Servicio de ejecución de código
@@ -144,7 +146,7 @@ Descargar para mejor visualización
 <img width="2058" height="1482" alt="modelos_c4_extradita-DComponent-EEC drawio" src="https://github.com/user-attachments/assets/181aaf10-95f3-4fd2-b2b4-6873bb7dc85a" />
 
 ### UI
-<img width="2202" height="1691" alt="modelos_c4_extradita-DComp_UI drawio" src="https://github.com/user-attachments/assets/4bca10f9-a061-467d-9107-d60a2a91522a" />
+<img width="3511" height="2042" alt="modelos_c4_extradita-DComp_UI drawio (3)" src="https://github.com/user-attachments/assets/ce338f8f-2813-4caa-b08b-f68e7992b6fd" />
 
 
 
