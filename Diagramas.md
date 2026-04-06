@@ -146,8 +146,7 @@ Descargar para mejor visualización
 <img width="2058" height="1482" alt="modelos_c4_extradita-DComponent-EEC drawio" src="https://github.com/user-attachments/assets/181aaf10-95f3-4fd2-b2b4-6873bb7dc85a" />
 
 ### UI
-<img width="3511" height="2042" alt="modelos_c4_extradita-DComp_UI drawio (3)" src="https://github.com/user-attachments/assets/ce338f8f-2813-4caa-b08b-f68e7992b6fd" />
-
+<img width="2912" height="1952" alt="modelos_c4_extradita-DComp_UI drawio (5)" src="https://github.com/user-attachments/assets/9d571009-c4d6-47f5-b16e-607d3f9fc0d7" />
 
 
 ### Servicio de edición simultánea
