@@ -3,15 +3,15 @@
 **Adjuntar enlaces de diagramas en progreso**
 ## C4
 - Todos los diagramas C4 (https://drive.google.com/file/d/1ePT0X8gqy_56ZQrhe5JTNgxPDg50K7tf/view?usp=sharing)
-- [Contexto](url)
-- [Contenedores](url)
-- [Componentes](url)
-- [Despliegue](url)
+- [Contexto]
+- [Contenedores]
+- [Componentes]
+- [Despliegue]
 
 ## UML
-- [Clases](url)
+- [Clases]
 
-- [Secuencia](url)
+- [Secuencia]
 ## BD
 - [Entidad-Relación](url)
 
