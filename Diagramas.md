@@ -173,12 +173,14 @@ Descargar para mejor visualización
 
 ## Diagramas de despliegue
 ### Desarrollo
-![modelos_c4_extradita-Ddeploy_dev](https://github.com/user-attachments/assets/575344e9-5895-4b67-8c49-a90c415559de)
+<img width="4501" height="3525" alt="dev-dep drawio" src="https://github.com/user-attachments/assets/aefb2180-cf4a-4886-b448-e36b78ee3429" />
+
 
 ### Pruebas
-<img width="4501" height="690" alt="modelos_c4_extradita-Ddeploy_stagging drawio (2)" src="https://github.com/user-attachments/assets/fdc75cf1-f353-4ad5-8383-dfb10ba641af" />
+<img width="4502" height="3422" alt="stagg-dep drawio" src="https://github.com/user-attachments/assets/fdadb72d-6a12-4e27-a182-84bbcddd7052" />
+
 
 
 ### Producción
-![modelos_c4_extradita-Ddeploy_prod](https://github.com/user-attachments/assets/418afa96-4c9d-411e-9bd6-2f56fdbcd817)
+<img width="5801" height="4105" alt="prod-dep drawio" src="https://github.com/user-attachments/assets/b47a215e-db6f-432a-b054-16a5114c16f4" />
 
