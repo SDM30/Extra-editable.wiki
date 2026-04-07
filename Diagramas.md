@@ -179,10 +179,14 @@ Descargar para mejor visualización
 
 
 ### Pruebas
-<img width="4502" height="3422" alt="stagg-dep drawio" src="https://github.com/user-attachments/assets/fdadb72d-6a12-4e27-a182-84bbcddd7052" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fdadb72d-6a12-4e27-a182-84bbcddd7052" style="max-width: 100%; height: auto;" />
+</p>
 
 
 
 ### Producción
-<img width="5801" height="4105" alt="prod-dep drawio" src="https://github.com/user-attachments/assets/b47a215e-db6f-432a-b054-16a5114c16f4" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b47a215e-db6f-432a-b054-16a5114c16f4" style="max-width: 100%; height: auto;" />
+</p>
 
