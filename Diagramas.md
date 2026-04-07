@@ -148,18 +148,25 @@ Descargar para mejor visualización
 ### UI
 <img width="2912" height="1952" alt="modelos_c4_extradita-DComp_UI drawio (5)" src="https://github.com/user-attachments/assets/9d571009-c4d6-47f5-b16e-607d3f9fc0d7" />
 
+# Versión 7
+## Diagrama de contenedores
+![modelos_c4_extradita-DContenedores](https://github.com/user-attachments/assets/753104b5-dc61-4be2-a6de-f2858abbbd5e)
 
-### Servicio de edición simultánea
-img
+## Diagramas de componentes
+### API Gateway
+![modelos_c4_extradita-DComp_APIGateway](https://github.com/user-attachments/assets/4c464bdf-499c-4c56-965b-b262f8662c2d)
 
-## Diagramas de despliegue
-### Desarrollo
-img
+### Backend
+![modelos_c4_extradita-DComp_back](https://github.com/user-attachments/assets/ef596813-eaac-42b9-b757-c69b72a88652)
 
-### Staging
-img
+### Servicio de lenguaje
+![modelos_c4_extradita-DComp_LSP](https://github.com/user-attachments/assets/55d9cd98-d14b-4622-b49f-15bb5c726d1b)
 
-### Producción
-img
+### Servicio de ejecución
+![modelos_c4_extradita-DComponent-EEC](https://github.com/user-attachments/assets/037d04f4-2d82-4362-8f68-009acdaef0fe)
 
+### UI
+![modelos_c4_extradita-DComp_UI](https://github.com/user-attachments/assets/280925cc-26e0-4316-a5f8-144346d991da)
+
+### Servicio de edición simutánea
 
