@@ -170,3 +170,14 @@ Descargar para mejor visualización
 
 ### Servicio de edición simutánea
 <img src="https://github.com/user-attachments/assets/1f95ba10-43ee-4819-a0ef-d9176bde63a3" style="max-width: 100%; height: auto;">
+
+## Diagramas de despliegue
+### Desarrollo
+![modelos_c4_extradita-Ddeploy_dev](https://github.com/user-attachments/assets/575344e9-5895-4b67-8c49-a90c415559de)
+
+### Pruebas
+img
+
+### Producción
+![modelos_c4_extradita-Ddeploy_prod](https://github.com/user-attachments/assets/418afa96-4c9d-411e-9bd6-2f56fdbcd817)
+
