@@ -176,7 +176,8 @@ Descargar para mejor visualización
 ![modelos_c4_extradita-Ddeploy_dev](https://github.com/user-attachments/assets/575344e9-5895-4b67-8c49-a90c415559de)
 
 ### Pruebas
-img
+<img width="4501" height="690" alt="modelos_c4_extradita-Ddeploy_stagging drawio" src="https://github.com/user-attachments/assets/e3468670-c202-4594-9e83-ff5f90453791" />
+
 
 ### Producción
 ![modelos_c4_extradita-Ddeploy_prod](https://github.com/user-attachments/assets/418afa96-4c9d-411e-9bd6-2f56fdbcd817)
