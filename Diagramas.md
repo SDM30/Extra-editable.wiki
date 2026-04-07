@@ -170,3 +170,5 @@ Descargar para mejor visualización
 
 ### Servicio de edición simutánea
 
+<img width="2772" height="1552" alt="modelos_c4_extradita-DComp_EditorColab drawio (1)" src="https://github.com/user-attachments/assets/1f95ba10-43ee-4819-a0ef-d9176bde63a3" />
+<img src="https://github.com/user-attachments/assets/1f95ba10-43ee-4819-a0ef-d9176bde63a3" style="max-width: 100%; height: auto;">
