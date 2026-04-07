@@ -150,7 +150,7 @@ Descargar para mejor visualización
 
 # Versión 7
 ## Diagrama de contenedores
-![modelos_c4_extradita-DContenedores](https://github.com/user-attachments/assets/753104b5-dc61-4be2-a6de-f2858abbbd5e)
+![modelos_c4_extradita-DContenedores](https://github.com/user-attachments/assets/12efa008-67b1-4984-af56-20c7ba86d512)
 
 ## Diagramas de componentes
 ### API Gateway
