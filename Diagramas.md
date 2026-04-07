@@ -173,7 +173,9 @@ Descargar para mejor visualización
 
 ## Diagramas de despliegue
 ### Desarrollo
-<img width="4501" height="3525" alt="dev-dep drawio" src="https://github.com/user-attachments/assets/aefb2180-cf4a-4886-b448-e36b78ee3429" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/aefb2180-cf4a-4886-b448-e36b78ee3429" style="max-width: 100%; height: auto;" />
+</p>
 
 
 ### Pruebas
