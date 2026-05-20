@@ -54,6 +54,105 @@ GET /lsp/{project_id}/logs?tail=100
 ```bash
 POST /lsp/cleanup?idle_timeout=1800
 ```
+
+## 🔐 Autenticación JWT
+
+Todos los endpoints REST y conexiones WebSocket del Servicio de Lenguaje requieren
+autenticación. El token es emitido por el backend y validado localmente sin llamadas
+adicionales al backend en cada request.
+
+### Flujo de autenticación
+
+```
+Frontend                    Backend Django              LSP Service (FastAPI)
+  │                           │                           │
+  ├─ POST /auth/login/ ──────►│                           │
+  │◄─ access_token ──────────┤                           │
+  │                           │                           │
+  ├─ POST /projects/{id}/lsp/token/ ─►│                   │
+  │  Authorization: Bearer access     │                   │
+  │◄─ { token, room } ───────────────┤                   │
+  │                           │                           │
+  ├─ POST /lsp/{id} ───────────────────────────────►     │
+  │  Authorization: Bearer lsp_token                     │
+  │  → Valida JWT (HS256, JWT_SECRET)                    │
+  │  → Valida room == project_id                         │
+  │◄─ { container_id, ws_url } ───────────────────────┤  │
+  │                           │                           │
+  ├─ WebSocket ws://host:port?token=lsp_token ───────────►│
+  │  → Multiplexor valida JWT + room == PROJECT_ID        │
+  │◄─ Connected ──────────────────────────────────────┤   │
+```
+
+### Endpoint de token LSP
+
+| Método | Ruta | Auth | Body | Respuesta |
+|--------|------|------|------|-----------|
+| `POST` | `/api/projects/{id}/lsp/token/` | `Bearer <access_token>` | `{}` | `{token, room}` |
+
+El token LSP tiene lifetime 1h y payload con los claims:
+
+| Claim | Ejemplo | Descripción |
+|-------|---------|-------------|
+| `sub` | `"3"` | ID del usuario |
+| `username` | `"samuel"` | Nombre de usuario |
+| `room` | `"2"` | ID del proyecto (usado para validar pertenencia) |
+| `exp` | `1779250430` | Expiración (epoch) |
+
+### Validación en el LSP Service
+
+| Capa | Archivo | Mecanismo |
+|------|---------|-----------|
+| **REST** | `app/auth.py` | `verify_lsp_token_for_project(project_id)` — dependencia FastAPI que decodifica el JWT con `JWT_SECRET` (HS256) y valida que `payload.room == project_id`. |
+| **REST** | `routers/lsp.py` | `Depends(verify_lsp_token_for_project)` en todos los endpoints con `{project_id}` en la URL. `Depends(verify_lsp_access)` en `list_all` y `cleanup`. |
+| **WebSocket** | `lsp-container/server.js` | `jwt.verify(token, JWT_SECRET)` en el handler `on("connection")`. Extrae `?token=` del query param. Valida `payload.room == PROJECT_ID` (variable de entorno del contenedor multiplexor). |
+
+### Endpoints públicos (sin auth)
+
+| Endpoint | Motivo |
+|----------|--------|
+| `GET /health` | Health check del balanceador y Docker |
+| `GET /ready` | Readiness probe |
+| `GET /health/containers` | Estado de contenedores LSP (debug) |
+| `DELETE .../_internal/destroy` | Comunicación cross-machine (autenticado con `X-LSP-Internal`) |
+
+### Variables de entorno compartidas
+
+| Variable | Usada por | Propósito |
+|----------|-----------|-----------|
+| `JWT_SECRET` | LSP Service, Multiplexor, Backend | Secreto compartido para firmar/validar tokens HS256 |
+| `PROJECT_ID` | Multiplexor (`server.js`) | ID del proyecto dueño del contenedor, inyectado por `lifecycle.py` al crear el contenedor |
+
+### Prueba rápida
+
+```bash
+ACCESS=$(curl -s -X POST http://localhost:8000/api/auth/login/ \
+  -H "Content-Type: application/json" \
+  -d '{"username":"samuel","password":"User1234!"}' | \
+  python3 -c "import sys,json; print(json.load(sys.stdin)['access'])")
+
+LSP_TOKEN=$(curl -s -X POST http://localhost:8000/api/projects/2/lsp/token/ \
+  -H "Authorization: Bearer $ACCESS" | \
+  python3 -c "import sys,json; print(json.load(sys.stdin)['token'])")
+
+# Sin token → 401
+curl -i http://localhost:8080/lsp/2
+
+# Con token → 200
+curl -s http://localhost:8080/lsp/2 \
+  -H "Authorization: Bearer $LSP_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"language":"python"}' | python3 -m json.tool
+
+# WebSocket con token
+WS_URL=$(curl -s http://localhost:8080/lsp/2 \
+  -H "Authorization: Bearer $LSP_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"language":"python"}' | \
+  python3 -c "import sys,json; print(json.load(sys.stdin)['ws_url'])")
+npx wscat -c "${WS_URL}?token=${LSP_TOKEN}"
+```
+
 ## Monitoreo contenedor
 
 # 1. Ver logs del contenedor (follow mode)
@@ -537,4 +636,164 @@ export const enviroment = {
 │    ├─ clangd (C++)                      │
 │    └─ typescript-language-server (TS)   │
 └─────────────────────────────────────────┘
+
+---
+
+# 🔄 Arquitectura de Recuperación Automática
+
+## Descripción General
+
+El Servicio de Lenguaje se despliega en múltiples máquinas nodo. Cada nodo ejecuta dos contenedores:
+un `language-service` (API FastAPI que gestiona contenedores LSP) y un `lsp-agent` (sidecar de
+recuperación). El balanceador de carga LSP, en una máquina separada, ejecuta `update_nginx.py`
+que descubre instancias vivas vía Redis y regenera la configuración de Nginx dinámicamente.
+
+Si todas las instancias del servicio caen, el balanceador publica un comando `SPAWN` en Redis
+Pub/Sub y los agentes sidecar en cada nodo re-levantan sus contenedores automáticamente.
+
+## Diagrama de Componentes
+
+```
+   ┌─────────────────────┐
+   │   MÁQUINA LB        │             ┌──────────────────────────┐
+   │                     │             │         Redis            │
+   │ update_nginx.py ────┼──SMEMBERS──►│ lsp:instances            │
+   │  (cada 2s)          │             │ lsp:heartbeat:<id> (TTL  │
+   │                     │             │   30s, refresh cada 10s) │
+   │  0 instancias ──────┼──PUBLISH───►│ lb:lsp:commands (Pub/Sub)│
+   │  → "SPAWN"          │             └──┬──────┬──────┬─────────┘
+   └─────────────────────┘               │      │      │
+                                         │      │      │
+          ┌──────────────────────────────┼──────┼──────┼───────────┐
+          │                              │      │      │           │
+    ┌─────▼──────┐                 ┌─────▼──────┐ ┌──▼──────────┐
+    │ Máquina A  │                 │ Máquina B  │ │ Máquina C   │
+    │            │                 │            │ │             │
+    │ ┌────────┐ │                 │ ┌────────┐ │ │ ┌─────────┐ │
+    │ │ agent  │◄┼──subscribe──────┼─┤ agent  │ │ │ │ agent   │ │
+    │ │        │ │                 │ │        │ │ │ │         │ │
+    │ │docker  │ │                 │ │docker  │ │ │ │docker   │ │
+    │ │inspect │ │                 │ │inspect │ │ │ │inspect  │ │
+    │ │+start  │ │                 │ │+start  │ │ │ │+start   │ │
+    │ └───┬────┘ │                 │ └───┬────┘ │ │ └────┬────┘ │
+    │     │      │                 │     │      │ │      │      │
+    │ ┌───▼────┐ │                 │ ┌───▼────┐ │ │ ┌────▼────┐ │
+    │ │  LSP   │ │                 │ │  LSP   │ │ │ │  LSP    │ │
+    │ │ :8135  │ │                 │ │ :8136  │ │ │ │ :8137   │ │
+    │ │ label: │ │                 │ │ label: │ │ │ │ label:  │ │
+    │ │ lsp.svc│ │                 │ │ lsp.svc│ │ │ │ lsp.svc │ │
+    │ │ =api   │ │                 │ │ =api   │ │ │ │ =api    │ │
+    │ └────────┘ │                 │ └────────┘ │ │ └─────────┘ │
+    └────────────┘                 └────────────┘ └─────────────┘
+```
+
+## Componentes
+
+### `update_nginx.py` (máquina LB)
+
+Watcher que corre en la máquina del balanceador. Cada 2 segundos:
+
+1. **Descubre** instancias vivas vía Redis:
+   - `SMEMBERS lsp:instances` — lista de `<ip>:<port>:<pid>`
+   - `EXISTS lsp:heartbeat:<id>` — solo incluye las que tienen heartbeat activo (TTL 30s)
+2. **Regenera** `nginx.conf` con las IPs:puertos de las instancias vivas.
+3. Si detecta **cero instancias** por 3 polls consecutivos (6s), **publica** `SPAWN` en el canal Redis Pub/Sub `lb:lsp:commands`.
+
+Variables de entorno: `REDIS_HOST`, `REDIS_PORT`, `REDIS_DB`, `POLL_INTERVAL`.
+
+### `agent.py` (cada máquina nodo, dentro del contenedor `lsp-agent`)
+
+Sidecar que corre en cada nodo junto al `language-service`. Dos hilos:
+
+| Hilo | Función |
+|------|---------|
+| **Watchdog** (cada 10s) | `docker ps -a --filter label=lsp.service=api` → descubre contenedores LSP locales. `docker inspect` para ver `State.Status` + `State.Health.Status`. Si no healthy → `docker start`. |
+| **Subscriber Redis** | Suscrito a `lb:lsp:commands`. Al recibir `SPAWN` → `docker start` de todos los contenedores LSP parados. Reconecta automáticamente si Redis cae. |
+
+Variables de entorno: `LABEL` (default: `lsp.service=api`), `REDIS_HOST`, `REDIS_PORT`, `CHECK_SECS`.
+
+### Redis (service registry compartido)
+
+| Key | Tipo | Propósito |
+|-----|------|-----------|
+| `lsp:instances` | Set | Miembros: `<ip>:<port>:<pid>`. Escrito por `main.py:register_instance()` al arrancar. |
+| `lsp:heartbeat:<id>` | String (TTL 30s) | Refrescado cada 10s por el LSP service. Si expira, la instancia se considera muerta. |
+| `lsp:container:<project>:<lang>` | String (JSON) | Metadata de contenedores LSP multiplexor. |
+| `lb:lsp:commands` | Pub/Sub channel | Canal de comandos del balanceador a los agentes. |
+
+### Registro de instancias (`main.py`)
+
+El `language-service` se registra automáticamente en Redis al arrancar (evento `startup` de FastAPI):
+
+```python
+instance_id = f"{socket.gethostbyname(socket.gethostname())}:{INSTANCE_PORT}:{os.getpid()}"
+_redis.sadd("lsp:instances", instance_id)
+_redis.setex(f"lsp:heartbeat:{instance_id}", 30, "alive")
+# heartbeat background task refresca el SETEX cada 10s
+```
+
+Al apagarse (evento `shutdown`), se elimina del set y se borra el heartbeat.
+
+## Flujos de Recuperación
+
+### Crash de una instancia
+
+1. Proceso uvicorn muere → healthcheck de Docker falla → `docker inspect` reporta `unhealthy`.
+2. Agente detecta en ≤10s → `docker start`.
+3. Contenedor reinicia → `main.py:register_instance()` → Redis recibe nuevo heartbeat.
+4. `update_nginx.py` detecta la instancia en ≤2s → regenera nginx.
+
+### Caída total de todas las instancias
+
+1. Heartbeats expiran tras 30s (TTL).
+2. `update_nginx.py` detecta 0 instancias por 3 polls (6s) → `PUBLISH lb:lsp:commands SPAWN`.
+3. Todos los agentes reciben `SPAWN` → `docker start` de sus contenedores.
+4. Instancias se registran en Redis → `update_nginx.py` regenera nginx.
+
+**Tiempo máximo de recuperación:** ≤36s (30s TTL + 6s polls).
+
+### Crash del agente
+
+Docker `restart: unless-stopped` reinicia el contenedor `lsp-agent` en ~5s.
+
+## docker-compose.yml (por nodo)
+
+```yaml
+services:
+  language-service:
+    build: ./language-service
+    labels:
+      - "lsp.service=api"
+    ports:
+      - "8135"
+    restart: "no"                    # el agente controla el reinicio
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8135/lsp/"]
+      interval: 10s
+      timeout: 3s
+      retries: 2
+
+  agent:
+    build: ./agent
+    environment:
+      - LABEL=lsp.service=api
+      - REDIS_HOST=${REDIS_HOST}
+      - CHECK_SECS=10
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+```
+
+## Despliegue multi-máquina
+
+| Máquina | Qué ejecuta |
+|---------|------------|
+| LB | Nginx (:8085) + `update_nginx.py` |
+| Redis | `redis:7-alpine` (accesible desde todos los nodos) |
+| Nodo A | `docker compose up` → language-service (:8135) + agent |
+| Nodo B | `docker compose up` → language-service (:8136) + agent |
+| Nodo C | `docker compose up` → language-service (:8137) + agent |
+
+Cada nodo configura `REDIS_HOST` apuntando a la IP de la máquina Redis.
+El `PORT` y `WS_PUBLIC_HOST` se ajustan por máquina vía `.env`.
 ```
