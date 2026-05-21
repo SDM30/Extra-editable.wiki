@@ -796,4 +796,250 @@ services:
 
 Cada nodo configura `REDIS_HOST` apuntando a la IP de la máquina Redis.
 El `PORT` y `WS_PUBLIC_HOST` se ajustan por máquina vía `.env`.
+
+---
+
+---
+
+# 📁 Estructura del directorio LSP-Service
+
+```
+LSP-Service/
+├── docker-compose.yml          # Compose: language-service + agent sidecar, red lsp-network
+├── .env / .env.multi           # Variables de entorno (multi-máquina, ignoradas en dev)
+├── deploy-dev.sh               # Despliegue rápido single-machine
+├── deploy-multi.sh             # Despliegue multi-máquina (NFS + Redis)
+├── setup-dev.sh                # Instalación completa (build + venv + deploy)
+├── discover-dev.sh             # Descubre instancias API y crea contenedores LSP
+├── create-lsp-dev.sh           # Crea contenedores LSP vía POST a la API
+├── cleanup-dev.sh              # Elimina contenedores LSP por proyecto
+├── Makefile                    # Targets: setup, deploy, build, up, down, logs, test
+├── README.md                   # Documentación principal del servicio
+├── CHANGES_LSP.md              # Changelog de soporte multi-máquina
+│
+├── language-service/           # API REST (FastAPI)
+│   ├── Dockerfile              #   Python 3.10-slim + Docker CLI
+│   ├── require.txt             #   Dependencias: fastapi, redis, httpx, PyJWT
+│   └── app/
+│       ├── main.py             #     Entrypoint, CORS, Redis, heartbeat registration
+│       ├── auth.py             #     Validación JWT (room == project_id)
+│       ├── routers/lsp.py      #     Endpoints: CRUD contenedores, logs, cleanup
+│       └── services/
+│           ├── health.py       #       Liveness / readiness / containers health
+│           ├── lifecycle.py    #       Docker SDK: create, destroy, cross-machine forward
+│           └── registry.py     #       Redis-backed container registry (CRUD + TTL)
+│
+├── lsp-container/              # Imagen del multiplexor LSP
+│   ├── Dockerfile              #   Ubuntu + Node.js 20 + pylsp/clangd/typescript-ls
+│   ├── entrypoint.sh           #   Valida LANGUAGE, inicia server.js
+│   ├── server.js               #   WebSocket multiplexor (1 LSP process → N clientes)
+│   ├── package.json            #   Dependencias: ws, jsonwebtoken
+│   └── config/lsp-servers.js   #   Definiciones de servidores LSP por lenguaje
+│
+├── agent/                      # Sidecar de recuperación
+│   ├── Dockerfile              #   Python slim + Docker CLI + redis
+│   └── agent.py                #   Watchdog + suscriptor Redis Pub/Sub (SPAWN)
+│
+├── scripts/
+│   ├── setup-nfs.sh            #   Configuración NFS (server/client)
+│   └── test-multi-machine.sh   #   Runner de tests multi-máquina
+│
+├── docs/
+│   └── multi-machine-setup.md  #   Guía de despliegue multi-máquina
+│
+└── tests/                      # Suite de pruebas
+    ├── test_single_client.py   #   Cliente LSP interactivo
+    ├── test_clients.py         #   Cliente persistente / multi-cliente / límites
+    ├── test_conect_limits.sh   #   Prueba automatizada de límites
+    ├── test_multi_machine.py   #   Pytest: integración cross-machine
+    └── prueba_real_lsp.py      #   Stress test con failover
+```
+
+# 🌐 Variables de entorno en dev vs producción
+
+El stack opera en dos modos con valores de red distintos. El script `start-all.sh`
+(y los scripts `deploy-dev.sh`/`setup-dev.sh` que invoca) sobreescriben las variables
+críticas para el modo single-machine, ignorando el archivo `LSP-Service/.env`
+(usado solo en producción multi-máquina).
+
+## Modo desarrollo (single-machine)
+
+Ejecutado con `./start-all.sh`. Todas las variables de red se fuerzan a
+localhost / gateway docker0:
+
+| Variable | Valor en dev | Origen | Motivo |
+|----------|-------------|--------|--------|
+| `REDIS_HOST` | `172.17.0.1` (docker0) | `start-all.sh` → `deploy-dev.sh` | Alcanzable desde los contenedores LSP en su red aislada (`lsp-service_lsp-network`) |
+| `WS_PUBLIC_HOST` | `127.0.0.1` | `start-all.sh` → `deploy-dev.sh` | URLs WebSocket retornadas al frontend deben ser `ws://127.0.0.1:PUERTO` para que el navegador local las alcance |
+| `ALLOWED_HOSTS` | `localhost,127.0.0.1,172.17.0.1,host.docker.internal` | `start-all.sh` | Permite que los contenedores Docker (nginx) alcancen el backend Django |
+
+```bash
+# start-all.sh exporta estas variables antes de llamar a deploy-dev.sh:
+export REDIS_HOST=$(ip addr show docker0 | ...)      # 172.17.0.1
+export WS_PUBLIC_HOST=127.0.0.1
+```
+
+## Modo producción (multi-máquina)
+
+Configurado mediante `LSP-Service/.env` (copiado desde `.env.multi`). Cada máquina
+nodo debe tener un `.env` con su propia `WS_PUBLIC_HOST` (su IP ruteable):
+
+| Variable | Valor en prod | Origen | Motivo |
+|----------|-------------|--------|--------|
+| `REDIS_HOST` | IP de la VM Redis | `LSP-Service/.env` | Todas las VMs deben alcanzar la misma instancia Redis |
+| `WS_PUBLIC_HOST` | IP ruteable del nodo | `LSP-Service/.env` | Cada nodo expone su propia IP para que otras instancias le forwardeen operaciones cross-machine. El frontend se conecta vía gateway, no directamente. |
+| `LSP_INTERNAL_SECRET` | `change-me-in-production` | `LSP-Service/.env` | Secreto compartido para forward cross-machine entre instancias |
+
+### Regla de prioridad
+
+```
+start-all.sh exports > docker-compose env: > .env file > defaults en código
+```
+
+En dev, `start-all.sh` exporta las variables antes de invocar los scripts LSP,
+por lo que el `.env` multi-máquina es ignorado. En prod, sin `start-all.sh`,
+el `.env` de cada máquina es la única fuente de configuración.
+
+---
+
+# 🩺 Health Sidecars
+
+Los balanceadores de carga exponen su estado a través de sidecars HTTP mínimos
+que corren en el host (no en contenedores). Cada sidecar consulta su fuente de
+verdad y nginx les hace `proxy_pass` desde `location = /health`.
+
+## Sidecar LSP (puerto 9090)
+
+| Aspecto | Detalle |
+|---------|---------|
+| Archivo | `lsp-load-balancer/health_sidecar.py` |
+| Fuente | Redis: `SMEMBERS lsp:instances` filtrado por `EXISTS lsp:heartbeat:<id>` |
+| Respuesta | `{"status":"ok","total_instances":N,"alive_instances":M,"instances":[...]}` |
+| Nginx | `proxy_pass http://host.docker.internal:9090` desde el contenedor `lsp-lb` |
+
+```python
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        instances = get_live_instances()
+        body = {"status": "ok" if instances else "degraded", ...}
+        self.send_response(200)
+```
+
+## Sidecar Collab (puerto 9091)
+
+| Aspecto | Detalle |
+|---------|---------|
+| Archivo | `collab-load-balancer/health_sidecar.py` |
+| Fuente | Sondeo HTTP a `localhost:1234/health`, `:1235`, `:1236` |
+| Respuesta | `{"status":"ok","alive_instances":M,"dead_instances":D,"instances_alive":[...]}` |
+| Nginx | `proxy_pass http://host.docker.internal:9091` desde el contenedor `collab-lb` |
+| Caché | 2s TTL en memoria para no saturar las instancias collab |
+
+## SO_REUSEADDR
+
+Ambos sidecars usan un servidor HTTP con `allow_reuse_address = True` para evitar
+`[Errno 98] Address already in use` cuando `start-all.sh` los reinicia y el puerto
+aún está en `TIME_WAIT`:
+
+```python
+class ReuseHTTPServer(HTTPServer):
+    allow_reuse_address = True
+
+server = ReuseHTTPServer(("0.0.0.0", PORT), HealthHandler)
+```
+
+Además, `start-all.sh` incluye `sudo pkill -f health_sidecar.py` en su función
+`stop_previous()` para matar instancias previas antes de arrancar.
+
+---
+
+# 🔧 Balanceador LSP — Diseño del Watcher
+
+El watcher `update_nginx.py` corre en el host y mantiene la configuración de
+nginx del contenedor `lsp-lb` sincronizada con las instancias LSP vivas en Redis.
+
+## Ciclo de operación (cada 2s)
+
+```
+1. SMEMBERS lsp:instances          → lista de "<ip>:<port>:<pid>"
+2. EXISTS lsp:heartbeat:<id>       → filtrar solo instancias con heartbeat vivo (TTL 30s)
+3. Si hubo cambios → regenerar nginx.conf → docker exec lsp-lb nginx -t → reload
+4. Si 0 instancias por 3 polls → PUBLISH lb:lsp:commands SPAWN
+```
+
+## Dummy server para arranque inicial
+
+El archivo `lsp-load-balancer/nginx.conf` incluye un servidor marcador `down`
+para que nginx pueda arrancar incluso sin backends reales:
+
+```nginx
+upstream lsp_service_backend {
+    server 127.0.0.1:1 down;  # dummy — reemplazado por update_nginx.py
+}
+```
+
+Sin este dummy, nginx rechaza iniciar con `[emerg] no servers are inside upstream`
+y el contenedor `lsp-lb` muere inmediatamente. El watcher reemplaza el bloque
+por los backends reales en su primer ciclo exitoso.
+
+## Resiliencia: `ensure_nginx_running()`
+
+Si el contenedor `lsp-lb` está caído (por un crash o reinicio del host), el watcher
+lo revive antes de intentar validar o recargar la configuración:
+
+```python
+def ensure_nginx_running():
+    result = subprocess.run(
+        ["docker", "inspect", "-f", "{{.State.Running}}", NGINX_CONTAINER],
+        capture_output=True, text=True
+    )
+    if result.stdout.strip() != "true":
+        logger.warning("Contenedor %s no está corriendo, iniciando...", NGINX_CONTAINER)
+        subprocess.run(["docker", "start", NGINX_CONTAINER], capture_output=True)
+        time.sleep(1)
+```
+
+---
+
+# 🌐 Frontend — Timeout y Reintentos WebSocket
+
+El servicio `lsp-service.ts` en el frontend gestiona la conexión WebSocket al
+multiplexor LSP con tolerancia a fallos.
+
+## Timeout
+
+El timeout de conexión es de **20 segundos** (antes 10s) para tolerar el arranque
+de language servers (especialmente `typescript-language-server` que puede requerir
+instalación de dependencias).
+
+## Reintentos con backoff
+
+3 intentos con 2 segundos de espera entre cada uno. Tanto el evento `onerror`
+como el timeout disparan reintento:
+
+```typescript
+private _connectWebSocketAttempt(session: LSPSession, attempt: number): Promise<void> {
+    const MAX_ATTEMPTS = 3;
+    const RETRY_DELAY_MS = 2000;
+
+    return new Promise<void>((resolve, reject) => {
+        const socket = new WebSocket(wsUrl);
+
+        const timeout = setTimeout(() => {
+            if (attempt + 1 < MAX_ATTEMPTS) {
+                setTimeout(() => this._connectWebSocketAttempt(session, attempt + 1)
+                    .then(resolve).catch(reject), RETRY_DELAY_MS);
+            } else {
+                reject(new Error('Timeout conectando al LSP'));
+            }
+        }, 20000);
+
+        socket.onerror = () => { /* mismo reintento si attempt < MAX_ATTEMPTS */ };
+        socket.onopen = () => { /* conexión exitosa, clearTimeout, resolve */ };
+    });
+}
+```
+
+Tiempo máximo efectivo: **3 × 20s = 60s** antes de que el frontend reporte
+"Timeout conectando al LSP".
 ```
