@@ -82,22 +82,66 @@ El contenedor `lsp-lb` pertenece a dos redes:
 
 ## Colaboración (Collab LB)
 
+### Arquitectura
+
+```
+Gateway (nginx :8080)
+  │  location / → proxy_pass http://collab_backend (subrequest /_auth para JWT)
+  ▼
+Collab LB (nginx :8083, contenedor collab-lb)
+  │  location / → proxy_pass http://collab_backend (ip_hash sticky sessions)
+  │  location = /_auth → proxy_pass http://host.docker.internal:8000 (validación JWT con backend)
+  │  location = /health → proxy_pass http://host.docker.internal:9091
+  │  location = /dev-token → proxy_pass http://collab_backend
+  ▼
+collab_backend (upstream con marcadores, regenerado por watcher)
+  ├── host.docker.internal:1234 → collab-service (Hocuspocus, puerto 1234)
+  ├── host.docker.internal:1235 → collab-service (Hocuspocus, puerto 1235)
+  └── host.docker.internal:1236 → collab-service (Hocuspocus, puerto 1236)
+```
+
 | Componente | Ubicación | Puerto | Rol |
 |---|---|---|---|
-| `collab-lb` | Contenedor Docker, red `bridge` | 8083 | Nginx que balancea WebSocket con sticky sessions (ip_hash) |
-| `health_sidecar.py` | Host (collab-load-balancer/) | 9091 | Expone estado de instancias collab |
-| `nginx.config` | Host, montado como `/etc/nginx/nginx.conf:ro` | — | Configuración estática con upstream de 3 backends |
+| `collab-lb` | Contenedor Docker, red `bridge` | 8083 | Nginx que balancea WebSocket con sticky sessions (`ip_hash`) |
+| `update_nginx.py` | Host (`collab-load-balancer/`) | — | Watcher que descubre instancias collab vivas y regenera `nginx.config` |
+| `health_sidecar.py` | Host (`collab-load-balancer/`) | 9091 | Expone estado de instancias collab sondeando `:1234-1236/health` |
+| `nginx.config` | Host, montado en `collab-lb:/etc/nginx/nginx.conf:ro` | — | Configuración con upstream dinámico + auth subrequest |
 
-### Upstream
+### Watcher `update_nginx.py`
+
+Descubre instancias collab vivas sondeando `POST /dev-token` contra cada puerto
+candidato (`1234, 1235, 1236`). Si la instancia responde con un token JWT válido,
+se considera viva.
+
+Ciclo de operación (cada 2s):
+```
+1. POST /dev-token a :1234, :1235, :1236     → lista de puertos vivos
+2. Si hubo cambios → reescribe bloque entre marcadores en nginx.config
+3. docker exec collab-lb nginx -t → validate
+4. docker exec collab-lb nginx -s reload
+```
+
+### Marcadores y dummy server
+
+El archivo `nginx.config` usa dos marcadores para delimitar el bloque que el watcher
+reescribe dinámicamente. Fuera de los marcadores, un servidor `down` asegura que
+nginx siempre tenga al menos un `server` y pueda arrancar:
 
 ```nginx
 upstream collab_backend {
-    ip_hash;  # sticky sessions por IP del cliente
+    ip_hash;
+    server 127.0.0.1:1 down;  # dummy — mantiene nginx vivo si no hay backends
+    # {{COLLAB_INSTANCES_BEGIN}}
     server host.docker.internal:1234 max_fails=3 fail_timeout=30s;
     server host.docker.internal:1235 max_fails=3 fail_timeout=30s;
     server host.docker.internal:1236 max_fails=3 fail_timeout=30s;
+    # {{COLLAB_INSTANCES_END}}
 }
 ```
+
+Sin el dummy server, el watcher podría reescribir el bloque con solo un comentario
+(`# Sin instancias vivas detectadas`) y nginx rechazaría arrancar con
+`[emerg] no servers are inside upstream`.
 
 ### Health endpoint
 
@@ -105,13 +149,38 @@ upstream collab_backend {
 GET :8083/health → collab-lb → proxy_pass http://host.docker.internal:9091 → health_sidecar.py → sondeo HTTP a :1234/:1235/:1236/health
 ```
 
-El sidecar en :9091 sondea los endpoints `/health` de las 3 instancias collab
-con un timeout de 3s y caché de 2s. Retorna `instances_alive` e `instances_dead`.
+El sidecar en `:9091` sondea `GET /health` en las 3 instancias collab con timeout
+de 3s y caché de 2s. Retorna `instances_alive`, `instances_dead`, `total_instances`.
+
+### Autenticación — subrequest `/_auth`
+
+El gateway valida la cookie `collab_token` contra el backend antes de permitir
+el WebSocket:
+
+```
+Cliente → ws://localhost:8083 (cookie: collab_token)
+  → nginx: auth_request /_auth
+    → proxy_pass http://host.docker.internal:8000/api/projects/validate-collab-token/
+    → backend responde con headers: X-Auth-User-Id, X-Auth-Username, X-Auth-Room
+  → nginx propaga headers al upstream collab_backend
+  → sticky session (ip_hash) a collab-service :1234-1236
+```
+
+### Sticky sessions
+
+El upstream usa `ip_hash` porque cada instancia Hocuspocus mantiene el estado
+de colaboración (documentos Yjs, awareness) en memoria. Sin sticky sessions,
+un cliente que rebota a otra instancia pierde cursores y presencia.
+
+### Resiliencia
+
+El watcher incluye `ensure_nginx_running()` que revive el contenedor `collab-lb`
+con `docker start` si está caído, antes de validar o recargar configuración.
 
 ### SO_REUSEADDR
 
-Ambos health sidecars usan `ReuseHTTPServer(allow_reuse_address=True)` para evitar
-errores `[Errno 98] Address already in use` en reinicios rápidos.
+El health sidecar usa `ReuseHTTPServer(allow_reuse_address=True)` para evitar
+`[Errno 98] Address already in use` en reinicios rápidos.
 
 ---
 
@@ -132,7 +201,8 @@ lsp-load-balancer/
 
 ```
 collab-load-balancer/
-├── nginx.config               # Configuración nginx (upstream con ip_hash, proxy_pass)
-├── health_sidecar.py          # HTTP :9091, sondea instancias collab :1234-1236
+├── nginx.config               # Config nginx: upstream dinámico, auth subrequest, WebSocket
+├── update_nginx.py            # Watcher: POST /dev-token → nginx.config → docker exec reload
+├── health_sidecar.py          # HTTP :9091, sondea instancias collab :1234-1236/health
 └── README.md                  # Documentación del subsistema
 ```
