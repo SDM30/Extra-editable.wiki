@@ -5,13 +5,15 @@ Documentación de los componentes de prueba correspondientes al
 
 ---
 
-## 2. ASR-001 / NF-001: Health polling (capa API)
+## 2. ASR-001 / NF-001: Health polling
 
-**Componente:** `availability-test/health_poll.py`
+### 2.1 Capa API (`health_poll.py`)
+
+**Componente:** `tests/ASR-001/health_poll.py`
 
 **Métrica:** Tasa de éxito de health checks sobre ventana de 2-6 horas. Objetivo ≥90%.
 
-### 2.1 Arquitectura
+### 2.1.1 Arquitectura
 
 ```
                          health_poll.py
@@ -34,14 +36,14 @@ Documentación de los componentes de prueba correspondientes al
          └──────────────┘ └──────────────┘
 ```
 
-### 2.2 Servicios monitoreados
+### 2.1.2 Servicios monitoreados
 
 | # | Endpoint | Método | Dev | Prod |
 |---|----------|--------|-----|------|
 | 1 | Collab LB `/health` | GET | `localhost:8083` | `10.43.98.3:8083` |
 | 2 | LSP LB `/health` | GET | `localhost:8085` | `10.43.99.20:8085` |
 
-### 2.3 Configuración (`.env`)
+### 2.1.3 Configuración (`.env`)
 
 ```bash
 MODE=dev
@@ -61,12 +63,12 @@ HEALTH_COLLAB_LB=http://10.43.98.3:8083/health
 HEALTH_LSP_LB=http://10.43.99.20:8085/health
 ```
 
-### 2.4 Uso
+### 2.1.4 Uso
 
 #### Instalación y dependencias
 
 ```bash
-cd availability-test/
+cd tests/ASR-001/
 pip install -r requirements.txt
 ```
 
@@ -194,7 +196,7 @@ After=network.target
 
 [Service]
 Type=oneshot
-WorkingDirectory=/ruta/a/Proyecto_ARQ/availability-test
+WorkingDirectory=/ruta/a/Proyecto_ARQ/tests/ASR-001
 ExecStart=/usr/bin/python3 health_poll.py --duration 21600 --interval 30 --mode prod
 RemainAfterExit=yes
 
@@ -217,7 +219,7 @@ curl http://localhost:9090
 Ambos deben responder con JSON indicando `alive_instances` > 0. Si no responden,
 ejecutar `start-all.sh` en la máquina correspondiente para levantar el sidecar.
 
-### 2.5 Reporte generado
+### 2.1.5 Reporte generado
 
 Archivo `results/availability_<timestamp>.json`:
 
@@ -263,7 +265,7 @@ Archivo `results/availability_<timestamp>.json`:
 
 Código de salida: `0` si la tasa global ≥ umbral; `1` si no cumple.
 
-### 2.6 Sidecars de health mejorado
+### 2.1.6 Sidecars de health mejorado
 
 Los `/health` de nginx son estáticos. Para que reporten instancias vivas reales,
 se despliegan sidecars agregadores que nginx consulta vía `proxy_pass`:
@@ -284,14 +286,240 @@ Respuesta del `/health` mejorado (ej. LSP LB):
 }
 ```
 
-### 2.7 Dependencias
+### 2.1.7 Dependencias
 
 ```
 pip install python-dotenv requests
 ```
 
-### 2.8 Referencia
+### 2.1.8 Referencia
 
-- **ASR-001 / NF-001:** Disponibilidad ≥90%, ventana 2-6h
-- **Fuentes:** `nginx.config` (:8083/health), `nginx.conf` (:8085/health), `start-all.sh` (orquestación)
-- **Patrón:** `monitor-lsp/monitor.py` (StatsCollector, percentile, request_with_metrics)
+- **ASR-001 / NF-001:** Disponibilidad >=90%, ventana 2-6h
+- **Fuentes:** `nginx.config` (:8083/health), `nginx.conf` (:8085/health), `start-all.sh` (orquestacion)
+- **Patron:** `monitor-lsp/monitor.py` (StatsCollector, percentile, request_with_metrics)
+
+---
+
+### 2.2 Capa UI — Playwright (`availability.py`, `playwright_worker.py`, `phase2_setup.py`)
+
+**Metrica:** Tasa de exito de ciclos UI completos sobre ventana de 2-6h. Objetivo >=90%.
+
+#### 2.2.1 Arquitectura
+
+```
+                        availability.py
+                              |
+          +-------------------+-------------------+
+          v                   v                   v
+   WorkerThread-1      WorkerThread-2      WorkerThread-N
+   (PlaywrightWorker)  (PlaywrightWorker)  (PlaywrightWorker)
+          |                   |                   |
+          v                   v                   v
+   chromium headless    chromium headless    chromium headless
+          |                   |                   |
+          +-------------------+-------------------+
+                              |
+              +---------------+---------------+
+              v               v               v
+         Frontend (:4200)  Backend (:8000)  Collab LB (:8083)
+              |               |               |
+              v               v               v
+         LSP LB (:8085)  PostgreSQL      Collab Service
+                                            (:1234-1236)
+```
+
+| Capa | Componente | Rol |
+|------|-----------|-----|
+| Orquestador | `tests/ASR-001/availability.py` | CLI, setup/teardown, lanzamiento de workers, reporte |
+| Workers | `tests/ASR-001/playwright_worker.py` | Ciclo UI completo con `async_playwright` |
+| Hilos | `WorkerThread` | Ejecuta un worker en un hilo separado con asyncio event loop |
+| Setup Fase 2 | `tests/ASR-001/phase2_setup.py` | Registro de usuarios, creacion de proyectos y archivos via API |
+
+#### 2.2.2 Fases de prueba
+
+**Fase 1 — Mono-usuario**
+
+Un unico usuario ejecuta ciclos sobre un proyecto fijo. Pensado para
+depuracion y validacion inicial de conectividad UI.
+
+**Fase 2 — Multi-usuario round-robin**
+
+N usuarios ejecutan ciclos distribuidos en proyectos de hasta 4 colaboradores.
+Los lenguajes rotan entre proyectos: python -> typescript -> cpp -> python.
+
+| Paso | Descripcion |
+|------|-------------|
+| Setup | Registra N usuarios `p2-user-{i}`, los agrupa en `ceil(N/4)` proyectos, crea archivo `main.{py|ts|cpp}` |
+| Test | Lanza N workers con stagger de 500ms entre cada uno |
+| Teardown | Elimina todos los proyectos (owner token) y usuarios (admin token) |
+
+#### 2.2.3 Ciclo del worker (6 pasos)
+
+| # | Paso | Descripcion |
+|---|------|-------------|
+| 1 | `login` | Navega al frontend, llena credenciales, espera `/projects` |
+| 2 | `editor_load` | Itera `.project-card` buscando por nombre, abre editor, selecciona/crea archivo |
+| 3 | `write_code` | Selecciona editor CodeMirror, escribe codigo de prueba, verifica texto |
+| 4 | `lsp_completion` | Polling activo (500ms) de `Control+Space` hasta que LSP responda con autocompletado |
+| 5 | `execution` | Verifica visibilidad del boton `.btn.run` (TODO: ejecucion real) |
+| 6 | `logout` | Click en `.btn.logout`, espera redireccion a `/auth` |
+
+**Espera activa LSP:** En lugar de sleep fijo, usa polling: escribe prefijo, `Control+Space`, espera 500ms. Si no aparece popup, `Escape` y reintenta. Timeout maximo 25s.
+
+**Codigo de prueba por lenguaje:**
+
+| Lenguaje | Archivo | Prefijo LSP |
+|----------|---------|-------------|
+| python | `main.py` | `prin` |
+| typescript | `main.ts` | `cons` |
+| cpp | `main.cpp` | `std::` |
+
+#### 2.2.4 Variables de entorno
+
+Archivo: `tests/ASR-001/.env`
+
+**Modo y URLs**
+
+| Variable | Default | Descripcion |
+|----------|---------|-------------|
+| `MODE` | `dev` | `dev`=localhost, `prod`=IPs de VMs |
+| `FRONTEND_URL` | *(auto)* | Sobreescribe URL del frontend |
+| `BACKEND_URL` | *(auto)* | Sobreescribe URL del backend |
+
+**Playwright**
+
+| Variable | Default | Descripcion |
+|----------|---------|-------------|
+| `PLAYWRIGHT_WORKERS` | `1` | Workers en paralelo (Fase 1) |
+| `PLAYWRIGHT_HEADLESS` | `true` | `true`=invisible, `false`=visible |
+| `PLAYWRIGHT_CYCLE_SEC` | `60` | Segundos entre ciclos |
+| `PLAYWRIGHT_TIMEOUT_SEC` | `30` | Timeout por paso |
+| `PLAYWRIGHT_EDITOR_TIMEOUT_SEC` | `45` | Timeout carga editor + LSP |
+
+**Credenciales y Fase 2**
+
+| Variable | Default | Descripcion |
+|----------|---------|-------------|
+| `TEST_DURATION` | `120` | Duracion total en segundos |
+| `TEST_USERNAME` | `simon` | Usuario seed (Fase 1) |
+| `TEST_PASSWORD` | `User1234!` | Contrasena comun (F1 y F2) |
+| `TEST_PROJECT_NAME` | `test-playwright` | Nombre proyecto (Fase 1) |
+| `TEST_LANGUAGE` | `python` | Lenguaje del proyecto (Fase 1) |
+| `P2_WORKER_STAGGER_MS` | `500` | Stagger entre workers (Fase 2) |
+| `OUTPUT_DIR` | `results/` | Directorio de reportes |
+
+Prioridad: **CLI > `.env` > defaults del codigo**.
+
+#### 2.2.5 Parametros CLI
+
+**Comunes**
+
+| Flag | Tipo | Default | Descripcion |
+|------|------|---------|-------------|
+| `--mode` | `dev`\|`prod` | `.env` o `dev` | Modo de operacion |
+| `--duration` | float | `120` | Duracion total en segundos |
+| `--cycle-sec`, `--interval` | float | `60` | Segundos entre ciclos |
+| `--headed` | flag | — | Navegador visible |
+| `--headless` | flag | — | Forzar headless |
+| `--output-dir` | str | `results` | Directorio reportes/screenshots |
+
+**Fase 1**
+
+| Flag | Tipo | Default | Descripcion |
+|------|------|---------|-------------|
+| `--playwright-workers` | int | `1` | Workers en paralelo |
+
+**Fase 2**
+
+| Flag | Tipo | Default | Descripcion |
+|------|------|---------|-------------|
+| `--phase2` | flag | — | Activar modo multi-usuario |
+| `--users` | int | *(requerido)* | Numero de usuarios (N >= 1) |
+
+#### 2.2.6 Instalacion
+
+```bash
+cd tests/ASR-001/
+pip install -r requirements.txt     # playwright, python-dotenv, requests
+playwright install chromium          # binarios (~300 MB)
+```
+
+`requirements.txt`:
+```
+playwright>=1.45
+python-dotenv>=1.0.0
+requests>=2.31.0
+```
+
+Requisitos: Python 3.10+, backend + PostgreSQL corriendo, ~500 MB RAM por worker.
+
+#### 2.2.7 Ejemplos de ejecucion
+
+```bash
+# Fase 1 — depuracion
+python3 availability.py --mode dev --headed --playwright-workers 1 --duration 120
+
+# Fase 2 — 8 usuarios, headless
+python3 availability.py --phase2 --users 8 --mode dev --headless --duration 300
+
+# Fase 2 — produccion, 4 horas
+python3 availability.py --phase2 --users 12 --mode prod --headless --duration 14400
+
+# Prolongada con nohup
+nohup python3 availability.py --phase2 --users 8 --mode prod \
+  --headless --duration 21600 --cycle-sec 120 \
+  > logs/playwright_test.out 2>&1 &
+```
+
+#### 2.2.8 Reporte
+
+**Fase 1 — consola:**
+
+```
+REPORTE DE DISPONIBILIDAD UI (Playwright)
+  Worker: simon
+  Ciclos: 5 total, 4 exitosos
+    login               100.0%  (5 OK / 0 fail)  avg 1450ms
+    editor_load         100.0%  (5 OK / 0 fail)  avg 8230ms
+    write_code          100.0%  (5 OK / 0 fail)  avg 740ms
+    lsp_completion       60.0%  (3 OK / 2 fail)  avg 4320ms
+    execution           100.0%  (5 OK / 0 fail)  avg 12ms
+    logout              100.0%  (5 OK / 0 fail)  avg 95ms
+  Global: 4/5 ciclos exitosos -- 80.0%
+```
+
+**Fase 2 — agrupado por proyecto:**
+
+```
+REPORTE FASE 2 — Disponibilidad UI multi-usuario
+  Proyecto: p2-proj-0-python (4 usuarios)
+    Worker p2-user-1: 5/5 ciclos OK
+    Worker p2-user-2: 4/5 ciclos OK
+    ...
+    Proyecto: 19/20 -- 95.0%
+  Global: 36/40 ciclos exitosos -- 90.0%
+  CUMPLE el requisito de disponibilidad (>=90%).
+```
+
+**JSON** — Archivo `results/availability_ui_<timestamp>.json`:
+```json
+{
+  "timestamp": "2026-05-21T22:00:00+00:00",
+  "config": {"mode": "dev", "phase2": true, "workers": 8, "duration_s": 300, ...},
+  "summary": {
+    "total_cycles": 40,
+    "successful_cycles": 36,
+    "availability_pct": 90.0,
+    "workers": [{"total_cycles": 5, "by_step": {...}, "screenshots": []}]
+  }
+}
+```
+
+**Codigos de salida:** `0` si disponibilidad >=90%, `1` si no cumple o error.
+
+#### 2.2.9 Referencia
+
+- **ASR-001 / NF-001:** Disponibilidad >=90%, ventana 2-6h
+- **Plan de Pruebas v3.0:** Seccion 2.2 — Health polling capa UI
+- **Fuentes:** `tests/ASR-001/availability.py`, `tests/ASR-001/playwright_worker.py`, `tests/ASR-001/phase2_setup.py`
+- **Dependencias:** `tests/ASR-001/requirements.txt`
